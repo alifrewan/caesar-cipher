@@ -23,31 +23,6 @@ namespace caesar_cipher
 
         }
 
-
-        private static char Cipher(char ch, int key)
-        {
-            if (!char.IsLetter(ch))
-                return ch;
-
-            char offset = char.IsUpper(ch) ? 'A' : 'a';
-            return (char)((((ch + key) - offset) % 26) + offset);
-        }
-
-        public static string Encipher(string input, int key)
-        {
-            string output = string.Empty;
-
-            foreach (char ch in input)
-                output += Cipher(ch, key);
-
-            return output;
-        }
-
-        public static string Decipher(string input, int key)
-        {
-            return Encipher(input, 26 - key);
-        }
-
         private void btn_encrypt_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txt_plain_text.Text))
@@ -66,12 +41,12 @@ namespace caesar_cipher
                 return;
 
             }
-            txt_encrypted_text.Text  = Encipher(txt_plain_text.Text , Convert.ToInt32(txt_shift.Text) );
+            txt_encrypted_text.Text  = CaesarCipher.Encrypt(txt_plain_text.Text , Convert.ToInt32(txt_shift.Text) );
         }
 
         private void btn_decrypt_Click(object sender, EventArgs e)
         {
-            txt_decrypted_text.Text = Decipher(txt_encrypted_text.Text, Convert.ToInt32(txt_shift.Text));
+            txt_decrypted_text.Text = CaesarCipher.Decrypt(txt_encrypted_text.Text, Convert.ToInt32(txt_shift.Text));
         }
     }
 }
