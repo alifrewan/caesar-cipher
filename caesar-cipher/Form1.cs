@@ -25,28 +25,36 @@ namespace caesar_cipher
 
         private void btn_encrypt_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txt_plain_text.Text))
-            {
-                MessageBox.Show("please enter plaint text to encrypt!");
-                txt_plain_text.Focus();
-
-                return;
-
-            }
-
-            if (string.IsNullOrEmpty(txt_shift.Text ))
-            {
-                MessageBox.Show("please enter shift value");
-                txt_shift.Focus();
-                return;
-
-            }
-            txt_encrypted_text.Text  = CaesarCipher.Encrypt(txt_plain_text.Text , Convert.ToInt32(txt_shift.Text) );
+            int key;
+            if (TryReadInput(txt_plain_text, "please enter plain text to encrypt!", out key))
+                txt_encrypted_text.Text = CaesarCipher.Encrypt(txt_plain_text.Text, key);
         }
 
         private void btn_decrypt_Click(object sender, EventArgs e)
         {
-            txt_decrypted_text.Text = CaesarCipher.Decrypt(txt_encrypted_text.Text, Convert.ToInt32(txt_shift.Text));
+            int key;
+            if (TryReadInput(txt_encrypted_text, "please enter encrypted text to decrypt!", out key))
+                txt_decrypted_text.Text = CaesarCipher.Decrypt(txt_encrypted_text.Text, key);
+        }
+
+        private bool TryReadInput(TextBox source, string emptyTextMessage, out int key)
+        {
+            key = 0;
+
+            if (string.IsNullOrWhiteSpace(source.Text))
+                return Reject(source, emptyTextMessage);
+
+            if (!int.TryParse(txt_shift.Text, out key))
+                return Reject(txt_shift, "please enter a whole number as the shift value");
+
+            return true;
+        }
+
+        private static bool Reject(TextBox field, string message)
+        {
+            MessageBox.Show(message);
+            field.Focus();
+            return false;
         }
     }
 }
